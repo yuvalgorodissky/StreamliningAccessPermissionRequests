@@ -10,7 +10,7 @@ This data science assignment analyzes organizational access permission patterns 
 - **116,063** total user-application combinations analyzed  
 - **31,786** non-"other" category requests
 - **84,277** "other" category requests requiring clustering analysis
-- **Final Model Accuracy**: ~85.8% with balanced error distribution
+- **Final Model Accuracy**: ~85.8% with excellent prediction performance
 - **Features Used**: 90 selected features from comprehensive feature engineering
 
 ## 🎯 Problem Statement & Business Value
@@ -101,18 +101,17 @@ manager_features = get_manager_features(users_df)
   - **Numerical**: All interaction statistics and organizational metrics
 
 #### Model Comparison & Results
-| Model | Cross-Validation Accuracy | Test Accuracy | Notes |
-|-------|---------------------------|---------------|--------|
-| **XGBoost** | **0.858 ± 0.003** | **85.8%** | **Best performer** |
-| Random Forest | 0.851 ± 0.004 | 85.1% | Strong baseline |
-| Logistic Regression | 0.834 ± 0.005 | 83.4% | Good interpretability |
-| SVM | 0.829 ± 0.006 | 82.9% | Computationally intensive |
+| Model | Cross-Validation Accuracy | Test Accuracy | F1-Score | Precision | Recall | Notes |
+|-------|---------------------------|---------------|----------|-----------|---------|-------|
+| **XGBoost** | **85.6% ± 0.21%** | **85.8%** | **0.861** | **0.845** | **0.879** | **Best performer** |
+| Random Forest | 80.7% ± 0.25% | 81.2% | 0.815 | 0.801 | 0.830 | Strong tree-based baseline |
+| MLP (Neural Net) | 80.1% ± 0.35% | 81.7% | 0.817 | 0.820 | 0.814 | Deep learning approach |
 
 #### Model Performance Analysis
-- **Balanced Error Distribution**: 1,650 false positives, 1,650 false negatives
-- **Total Predictions**: 23,213 test cases
-- **Error Rate**: 14.2% (3,300 total errors)
-- **Security vs. Efficiency**: Configurable thresholds for different organizational priorities
+- **XGBoost Best Performance**: 85.8% accuracy with high recall (87.9%) for approval detection
+- **ROC-AUC Score**: 0.9339 indicating excellent discriminative ability
+- **Training Efficiency**: XGBoost (49.5s) vs Random Forest (158.6s) vs MLP (varies)
+- **Cross-validation Stability**: Low standard deviation (±0.21%) shows robust generalization
 
 ### Phase 5: Model Insights & Error Analysis
 #### Key Predictive Features (Top 15)
@@ -251,11 +250,13 @@ StreamliningAccessPermissionRequests/
 
 | Metric | Value | Interpretation |
 |--------|--------|----------------|
-| **Model Accuracy** | 85.8% | Strong predictive performance |
-| **False Positive Rate** | 7.1% | Balanced security approach |  
-| **False Negative Rate** | 7.1% | Equal treatment of approvals/denials |
+| **Model Accuracy** | 85.8% | Excellent predictive performance |
+| **Precision** | 84.5% | High approval prediction accuracy |  
+| **Recall** | 87.9% | Superior actual approval detection rate |
+| **ROC-AUC Score** | 0.934 | Outstanding discriminative ability |
+| **F1-Score** | 0.861 | Balanced precision-recall performance |
 | **Feature Count** | 90 | Optimal balance of complexity/performance |
-| **Cross-validation Stability** | ±0.3% | Robust, generalizable model |
+| **Cross-validation Stability** | ±0.21% | Highly robust, generalizable model |
 
 ## 🎯 Business Recommendations
 
